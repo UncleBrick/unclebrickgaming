@@ -98,7 +98,7 @@ dialog img{width:auto;max-height:78vh;object-fit:contain;max-width:100%}
 .empty{padding:1.5rem;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
 .empty p:last-child{margin:0;color:var(--muted)}
 .footer{border-top:1px solid var(--line);background:#000;color:#adb7ad;padding:1.6rem 2rem;text-align:center;font-size:.85rem}
-.footer p{margin:.2rem auto;max-width:110ch}
+.footer p{margin:.2rem auto;max-width:100%}
 .footer small{font-size:.77rem}
 @media(max-width:1000px){.site-shell{gap:1.6rem;grid-template-columns:205px minmax(0,1fr);padding:0 1.3rem 3rem}.utility{padding:.85rem 1.3rem}.feature{grid-template-columns:1fr}.feature-img img{max-height:360px;aspect-ratio:16/9}.enemy-card .enemy-grid{grid-template-columns:1fr}}
 @media(max-width:720px){
