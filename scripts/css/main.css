@@ -25,11 +25,14 @@ h3{font-size:1.16rem}
 .skip-link:focus{top:1rem}
 .masthead{background:#000;overflow:hidden;border-bottom:1px solid #263628;position:sticky;top:0;z-index:1000}
 .masthead-inner{max-width:1280px;margin:auto;position:relative;height:var(--masthead-height);display:flex;align-items:center;justify-content:center;overflow:hidden}
-.masthead-inner a{display:block;width:min(100%,1110px);position:relative;top:calc(var(--masthead-trim) / 2)}
-.masthead-inner img{width:100%;height:auto;mask-image:linear-gradient(to bottom,transparent 0%,black 13%,black 87%,transparent 100%)}
-.utility{max-width:1320px;margin:auto;padding:.85rem 2rem;display:flex;align-items:center;justify-content:flex-end;gap:1rem}
-.utility .site-name{display:none}
-.utility a{font-size:.86rem;font-weight:700}
+.masthead-home{display:block;width:min(100%,1110px);position:relative;top:calc(var(--masthead-trim) / 2)}
+.masthead-home img{width:100%;height:auto;mask-image:linear-gradient(to bottom,transparent 0%,black 13%,black 87%,transparent 100%)}
+/* Social icons flank the masthead artwork without changing its scale. */
+.social-icon{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:48px;height:48px;display:grid;place-items:center;border-radius:8px;transition:background .15s}
+.social-icon img{width:32px;height:32px;object-fit:contain}
+.social-icon:hover{background:#151915}
+.social-youtube{left:clamp(8px,3vw,28px)}
+.social-twitch{right:clamp(8px,3vw,28px)}
 .site-shell{display:grid;grid-template-columns:238px minmax(0,1fr);max-width:1320px;margin:0 auto;gap:2.5rem;padding:0 2rem 3.5rem}
 .sidebar{padding:1rem 0;position:sticky;top:var(--masthead-offset);align-self:start;max-height:calc(100vh - var(--masthead-offset));overflow:auto}
 .sidebar nav{padding-right:1.2rem;border-right:1px solid var(--line)}
@@ -101,16 +104,19 @@ dialog img{width:auto;max-height:78vh;object-fit:contain;max-width:100%}
 .dialog-close{border:1px solid var(--line);background:#1b2920;color:var(--text);border-radius:6px;padding:.45rem .8rem;cursor:pointer}
 .empty{padding:1.5rem;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
 .empty p:last-child{margin:0;color:var(--muted)}
-.footer{border-top:1px solid var(--line);background:#000;color:#adb7ad;padding:1.6rem 2rem;text-align:center;font-size:.85rem}
-.footer p{margin:.2rem auto;max-width:110ch}
+.footer{width:100%;border-top:1px solid var(--line);background:#000;color:#adb7ad;padding:.45rem 1rem;text-align:center;font-size:.85rem}
+.footer p{width:100%;max-width:none;margin:.1rem auto}
 .footer small{font-size:.77rem}
-@media(max-width:1000px){.site-shell{gap:1.6rem;grid-template-columns:205px minmax(0,1fr);padding:0 1.3rem 3rem}.utility{padding:.85rem 1.3rem}.feature{grid-template-columns:1fr}.feature-img img{max-height:360px;aspect-ratio:16/9}.enemy-card .enemy-grid{grid-template-columns:1fr}}
+@media(max-width:1000px){.site-shell{gap:1.6rem;grid-template-columns:205px minmax(0,1fr);padding:0 1.3rem 3rem}.feature{grid-template-columns:1fr}.feature-img img{max-height:360px;aspect-ratio:16/9}.enemy-card .enemy-grid{grid-template-columns:1fr}}
 @media(min-width:957px){.masthead-inner{mask-image:linear-gradient(to bottom,#000 0%,#000 calc(100% - 12px),transparent 100%)}}
 @media(max-width:720px){
  :root{--masthead-trim:0px;--masthead-height:clamp(120px,39vw,220px)}
  .masthead-inner{height:var(--masthead-height)}
- .masthead-inner a{width:120%;flex-shrink:0}
- .utility{padding:.7rem 1rem}
+ .masthead-home{width:120%;flex-shrink:0}
+ .social-icon{width:44px;height:44px}
+ .social-icon img{width:26px;height:26px}
+ .social-youtube{left:3px}
+ .social-twitch{right:3px}
  .site-shell{display:block;padding:0 1rem 2.5rem}
  .sidebar{position:static;max-height:none;overflow:visible;padding:0 0 .65rem}
  .sidebar nav{display:none;border:1px solid var(--line);border-radius:8px;padding:.65rem;margin-top:.5rem;background:var(--panel)}
