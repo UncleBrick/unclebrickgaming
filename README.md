@@ -19,6 +19,12 @@ The site uses ordinary static HTML, CSS and JavaScript: no build command, depend
 
 Upload the contents of this update archive over the existing redesigned site, keeping all unchanged files. It contains only new or changed files, including the HTML pages whose shared sidebar now includes Horizon Zero Dawn. Do not delete existing assets, CSS, or CNAME.
 
+## Applying this complete Battle-Tested website package
+
+This ZIP is self-contained, including the original site styling, mobile navigation and map viewer scripts, brand assets, Korriban maps, and all four new planetary guides. Extract the entire ZIP before opening `index.html` locally. To deploy, copy the **contents** of the `unclebrickgaming-main` folder to the existing GitHub repository root where `CNAME` lives. Overwrite matching website files; keep unrelated repository files and any independent newer changes. Commit, deploy, then hard-refresh to load the updated stylesheet URLs.
+
+The existing Korriban page URL is unchanged. Five planetary guides are grouped by Galactic Republic and Sith Empire; the four new planetary guides link to the published SWTOR Venture playlist while their individual videos are in production. When the videos are published, replace each production notice with its direct video or playlist embed and link.
+
 ## Structure
 
 - `index.html` – home and game index
