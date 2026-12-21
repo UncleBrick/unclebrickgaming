@@ -1,11 +1,13 @@
 :root{
+  --masthead-height:clamp(130px,23vw,270px);
+  --masthead-offset:calc(var(--masthead-height) + 1px);
   color-scheme:dark;
   --black:#000;--bg:#080c09;--panel:#111713;--panel2:#161d17;
   --line:#2d3b30;--green:#a2e47a;--forest:#367526;--muted:#b2bcb2;
   --text:#f1f3f1;--focus:#c2ff91;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:var(--masthead-offset)}
 body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6;text-rendering:optimizeLegibility}
 a{color:var(--green);text-decoration:none}
 a:hover{text-decoration:underline;text-underline-offset:.2em}
@@ -17,17 +19,17 @@ h1,h2,h3{line-height:1.18;margin:0 0 .65rem;letter-spacing:-.025em}
 h1{font-size:clamp(2rem,4vw,3.3rem);font-weight:800}
 h2{font-size:clamp(1.35rem,2.3vw,1.8rem)}
 h3{font-size:1.16rem}
-.skip-link{position:absolute;left:1rem;top:-100px;background:var(--green);color:black;padding:.65rem 1rem;z-index:20}
+.skip-link{position:absolute;left:1rem;top:-100px;background:var(--green);color:black;padding:.65rem 1rem;z-index:1001}
 .skip-link:focus{top:1rem}
-.masthead{background:#000;overflow:hidden;border-bottom:1px solid #263628}
-.masthead-inner{max-width:1280px;margin:auto;position:relative;height:clamp(130px,23vw,270px);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.masthead{background:#000;overflow:hidden;border-bottom:1px solid #263628;position:sticky;top:0;z-index:1000}
+.masthead-inner{max-width:1280px;margin:auto;position:relative;height:var(--masthead-height);display:flex;align-items:center;justify-content:center;overflow:hidden}
 .masthead-inner a{display:block;width:min(100%,1110px)}
 .masthead-inner img{width:100%;height:auto;mask-image:linear-gradient(to bottom,transparent 0%,black 13%,black 87%,transparent 100%)}
 .utility{max-width:1320px;margin:auto;padding:.85rem 2rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
 .utility .site-name{color:#e9ece9;font-size:.88rem;font-weight:650}
 .utility a{font-size:.86rem;font-weight:700}
 .site-shell{display:grid;grid-template-columns:238px minmax(0,1fr);max-width:1320px;margin:0 auto;gap:2.5rem;padding:0 2rem 3.5rem}
-.sidebar{padding:1rem 0;position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto}
+.sidebar{padding:1rem 0;position:sticky;top:var(--masthead-offset);align-self:start;max-height:calc(100vh - var(--masthead-offset));overflow:auto}
 .sidebar nav{padding-right:1.2rem;border-right:1px solid var(--line)}
 .nav-caption{font-size:.72rem;color:#a8b8a9;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin:1.2rem 0 .5rem .65rem}
 .navitem,.nav-group summary{display:flex;align-items:center;gap:.65rem;padding:.65rem .7rem;color:#d7ded7;font-size:.91rem;font-weight:620;line-height:1.35;border-radius:6px;min-height:42px}
@@ -102,7 +104,8 @@ dialog img{width:auto;max-height:78vh;object-fit:contain;max-width:100%}
 .footer small{font-size:.77rem}
 @media(max-width:1000px){.site-shell{gap:1.6rem;grid-template-columns:205px minmax(0,1fr);padding:0 1.3rem 3rem}.utility{padding:.85rem 1.3rem}.feature{grid-template-columns:1fr}.feature-img img{max-height:360px;aspect-ratio:16/9}.enemy-card .enemy-grid{grid-template-columns:1fr}}
 @media(max-width:720px){
- .masthead-inner{height:clamp(120px,39vw,220px)}
+ :root{--masthead-height:clamp(120px,39vw,220px)}
+ .masthead-inner{height:var(--masthead-height)}
  .masthead-inner a{width:120%;flex-shrink:0}
  .utility{padding:.7rem 1rem}
  .site-shell{display:block;padding:0 1rem 2.5rem}
@@ -116,4 +119,4 @@ dialog img{width:auto;max-height:78vh;object-fit:contain;max-width:100%}
  .enemy-card .enemy-grid{padding:1rem}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-@media print{body{background:#fff;color:#000}.sidebar,.masthead,.utility,.footer,.actions,.map-button,.breadcrumb{display:none!important}.site-shell{display:block;padding:0}.enemy-card{break-inside:avoid;background:white;border:1px solid #aaa}.enemy-card .enemy-grid{display:grid;grid-template-columns:1fr 1fr}.data dd.coords,.data dt,figcaption,.intro p,.note{color:#111}.guide-quick{display:none}}
+@media print{html{scroll-padding-top:0}body{background:#fff;color:#000}.sidebar,.masthead,.utility,.footer,.actions,.map-button,.breadcrumb{display:none!important}.site-shell{display:block;padding:0}.enemy-card{break-inside:avoid;background:white;border:1px solid #aaa}.enemy-card .enemy-grid{display:grid;grid-template-columns:1fr 1fr}.data dd.coords,.data dt,figcaption,.intro p,.note{color:#111}.guide-quick{display:none}}
