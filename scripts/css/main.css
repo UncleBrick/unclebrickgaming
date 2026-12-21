@@ -1,5 +1,7 @@
 :root{
-  --masthead-height:clamp(130px,23vw,270px);
+  /* Keep the original artwork scale and crop up to 50px from its bottom. */
+  --masthead-trim:clamp(0px,calc(23vw - 220px),50px);
+  --masthead-height:calc(clamp(130px,23vw,270px) - var(--masthead-trim));
   --masthead-offset:calc(var(--masthead-height) + 1px);
   color-scheme:dark;
   --black:#000;--bg:#080c09;--panel:#111713;--panel2:#161d17;
@@ -23,10 +25,10 @@ h3{font-size:1.16rem}
 .skip-link:focus{top:1rem}
 .masthead{background:#000;overflow:hidden;border-bottom:1px solid #263628;position:sticky;top:0;z-index:1000}
 .masthead-inner{max-width:1280px;margin:auto;position:relative;height:var(--masthead-height);display:flex;align-items:center;justify-content:center;overflow:hidden}
-.masthead-inner a{display:block;width:min(100%,1110px)}
+.masthead-inner a{display:block;width:min(100%,1110px);position:relative;top:calc(var(--masthead-trim) / 2)}
 .masthead-inner img{width:100%;height:auto;mask-image:linear-gradient(to bottom,transparent 0%,black 13%,black 87%,transparent 100%)}
-.utility{max-width:1320px;margin:auto;padding:.85rem 2rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
-.utility .site-name{color:#e9ece9;font-size:.88rem;font-weight:650}
+.utility{max-width:1320px;margin:auto;padding:.85rem 2rem;display:flex;align-items:center;justify-content:flex-end;gap:1rem}
+.utility .site-name{display:none}
 .utility a{font-size:.86rem;font-weight:700}
 .site-shell{display:grid;grid-template-columns:238px minmax(0,1fr);max-width:1320px;margin:0 auto;gap:2.5rem;padding:0 2rem 3.5rem}
 .sidebar{padding:1rem 0;position:sticky;top:var(--masthead-offset);align-self:start;max-height:calc(100vh - var(--masthead-offset));overflow:auto}
@@ -103,8 +105,9 @@ dialog img{width:auto;max-height:78vh;object-fit:contain;max-width:100%}
 .footer p{margin:.2rem auto;max-width:110ch}
 .footer small{font-size:.77rem}
 @media(max-width:1000px){.site-shell{gap:1.6rem;grid-template-columns:205px minmax(0,1fr);padding:0 1.3rem 3rem}.utility{padding:.85rem 1.3rem}.feature{grid-template-columns:1fr}.feature-img img{max-height:360px;aspect-ratio:16/9}.enemy-card .enemy-grid{grid-template-columns:1fr}}
+@media(min-width:957px){.masthead-inner{mask-image:linear-gradient(to bottom,#000 0%,#000 calc(100% - 12px),transparent 100%)}}
 @media(max-width:720px){
- :root{--masthead-height:clamp(120px,39vw,220px)}
+ :root{--masthead-trim:0px;--masthead-height:clamp(120px,39vw,220px)}
  .masthead-inner{height:var(--masthead-height)}
  .masthead-inner a{width:120%;flex-shrink:0}
  .utility{padding:.7rem 1rem}
