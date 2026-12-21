@@ -52,13 +52,13 @@ main{min-width:0;padding-top:1rem}
 .breadcrumb{display:flex;gap:.55rem;flex-wrap:wrap;font-size:.82rem;color:var(--muted);margin:0 0 1.25rem}
 .breadcrumb a{color:var(--muted)}
 .intro{margin-bottom:1.8rem}
-.intro p{font-size:1.06rem;color:var(--muted);max-width:65ch}
+.intro p{font-size:1.06rem;color:var(--muted)}
 .kicker{color:var(--green);font-weight:760;letter-spacing:.09em;font-size:.75rem;text-transform:uppercase;margin-bottom:.65rem}
 .feature{display:grid;grid-template-columns:minmax(0,min(45%,720px)) minmax(0,1fr);border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel);margin-bottom:2.6rem;box-shadow:0 12px 35px #0005}
 .feature-img{display:flex;align-items:center;justify-content:center;min-width:0;background:#030604}
 .feature-img img{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain}
 .feature-info{padding:clamp(1.25rem,2.6vw,2rem);align-self:center}
-.feature-info p{color:var(--muted);font-size:.95rem;max-width:75ch}
+.feature-info p{color:var(--muted);font-size:.95rem}
 .feature-info h2{font-size:clamp(1.35rem,2.6vw,2rem)}
 .actions{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap;margin-top:1rem}
 .button{display:inline-flex;align-items:center;justify-content:center;min-height:42px;font-size:.9rem;font-weight:760;padding:.58rem 1.05rem;border-radius:6px;border:1px solid #82bb64;background:#9be471;color:#10210b;text-decoration:none;cursor:pointer}
@@ -88,7 +88,6 @@ main{min-width:0;padding-top:1rem}
 .enemy-card .enemy-title h2{margin:0;font-size:1.35rem}
 .enemy-card .enemy-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,min(55%,900px));gap:1.2rem;padding:1.25rem}
 .enemy-info{min-width:0}
-.enemy-info p{max-width:80ch}
 .data{margin:0 0 1rem}
 .data dt{font-size:.76rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:700;margin:0 0 .1rem}
 .data dd{margin:0 0 .9rem;font-size:1rem;font-weight:600}
