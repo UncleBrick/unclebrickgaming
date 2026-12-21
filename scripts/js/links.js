@@ -6,6 +6,8 @@ window.UBG_LINKS = {
   channel: "https://www.youtube.com/@unclebrick6169",
   swtorVentures: "https://www.youtube.com/watch?v=ybSr51cETmk&list=PLdjChOLreDxg",
   korribanFull: "",
+  huttaFull: "https://youtu.be/HBb3pn27Wtw",
+  dromundKaasFull: "https://youtu.be/yAC9iECDNk8",
   tynes: "",
   inosp: "",
   rebellion: "",
