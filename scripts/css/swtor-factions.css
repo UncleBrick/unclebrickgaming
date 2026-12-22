@@ -2,7 +2,7 @@
 .nav-group .battle-nav{font-weight:750;padding-left:1.4rem;min-height:38px;color:var(--green)}
 .nav-faction{margin:.12rem 0 .5rem 1rem;border-left:1px solid var(--line)}
 .nav-faction-name{display:flex;align-items:center;gap:.45rem;padding:.38rem .28rem .38rem .55rem;font-size:.82rem;font-weight:750;line-height:1.25}
-.faction-icon{width:2.25rem;height:2.25rem;object-fit:contain;flex-shrink:0;border-radius:4px}
+.faction-icon{width:2.25rem;height:2.25rem;object-fit:contain;flex-shrink:0;border-radius:var(--radius-small)}
 .nav-faction-name .faction-icon{width:1.6rem;height:1.6rem}
 .nav-group .navitem.faction-planet{padding:.4rem .45rem .4rem 2.1rem;min-height:32px;font-size:.83rem}
 .faction-section{margin:1.4rem 0 2rem;scroll-margin-top:1rem}
@@ -13,7 +13,7 @@
 .observation{font-size:.85rem;color:var(--muted)}
 .enemy-references{display:flex;flex-wrap:wrap;gap:.75rem;align-items:start}
 .enemy-reference{width:min(100%,220px)}
-.enemy-reference .map-frame img{max-height:200px;object-fit:contain;background:#070b08}
+.enemy-reference .map-frame img{max-height:200px;object-fit:contain;background:var(--dialog-bg)}
 .video-pending a{display:block;margin-top:.35rem;font-weight:700}
 @media print{.video-pending,.enemy-references{display:none!important}}
 /* Nested chapter navigation: keep the existing faction artwork and link styles. */

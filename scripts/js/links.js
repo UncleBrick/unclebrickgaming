@@ -2,7 +2,10 @@
  * YouTube URLs. Add or replace links here for future guides and collections.
  * Empty entries fall back to labeled YouTube search links, not invented URLs.
  */
-window.UBG_LINKS = {
+(() => {
+  "use strict";
+  const INFERNO_PLAYLIST = "https://www.youtube.com/watch?v=SyGWXRK060Q&list=PLv0Hy8WYqIfjYlCuyxAZGGje8KO-OR82x";
+  window.UBG_LINKS = Object.freeze({
   channel: "https://www.youtube.com/@unclebrick6169",
   swtorVentures: "https://www.youtube.com/watch?v=ybSr51cETmk&list=PLdjChOLreDxg",
   korribanFull: "",
@@ -12,8 +15,8 @@ window.UBG_LINKS = {
   inosp: "",
   rebellion: "",
   broodMother: "",
-  inferno: "https://www.youtube.com/watch?v=SyGWXRK060Q&list=PLv0Hy8WYqIfjYlCuyxAZGGje8KO-OR82x",
-  swtorUprisings: "https://www.youtube.com/watch?v=SyGWXRK060Q&list=PLv0Hy8WYqIfjYlCuyxAZGGje8KO-OR82x",
+  inferno: INFERNO_PLAYLIST,
+  swtorUprisings: INFERNO_PLAYLIST,
   horizon: "https://www.youtube.com/watch?v=w_L976k3efw&list=PLv0Hy8WYqIfhJJRxEHJu0PEzJ06zmvHo_",
   ffx: "https://www.youtube.com/watch?v=PKQ9WPK5rUE&list=PLv0Hy8WYqIfg1uDuyKBxGa5xGn0_oF719",
   resonance: "https://www.youtube.com/watch?v=Bki7wgu_31U&list=PLDi2_m-XK98s",
@@ -23,4 +26,5 @@ window.UBG_LINKS = {
   minecraftCreateSecond: "",
   minecraftMusic: "https://www.youtube.com/watch?v=7mYJCwt6Qik&list=PLv0Hy8WYqIfjEQUWnAjMQOT3Aj9xlPxuE",
   twitch: ""
-};
+  });
+})();

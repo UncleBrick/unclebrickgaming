@@ -9,17 +9,17 @@
   padding: clamp(.75rem, 2vw, 1.25rem);
   background: var(--panel);
   border: 1px solid var(--line);
-  border-radius: 9px;
+  border-radius: var(--radius-card);
   box-sizing: border-box;
   margin-bottom: 1.5rem;
 }
 .video-player {
-  background: #000;
+  background: var(--black);
   border: 1px solid var(--line);
   border-radius: 8px;
   overflow: hidden;
   width: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: var(--aspect-widescreen);
 }
 .video-player iframe {
   display: block;

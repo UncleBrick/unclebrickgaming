@@ -1,0 +1,3 @@
+.quality/node_modules/
+.quality/.cache/
+.quality/coverage/

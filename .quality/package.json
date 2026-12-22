@@ -1,0 +1,19 @@
+{
+  "name": "unclebrickgaming-site-quality",
+  "version": "0.1.1",
+  "private": true,
+  "description": "Local website quality gates; not website runtime dependencies.",
+  "scripts": {
+    "lint:js": "cd .. && eslint --config .quality/eslint.config.mjs \"scripts/js/*.js\" --max-warnings 0",
+    "lint:css": "cd .. && stylelint --config .quality/stylelint.config.mjs \"scripts/css/*.css\" --max-warnings 0",
+    "test": "node --test tests/site.test.mjs",
+    "verify": "npm run lint:js && npm run lint:css && npm test"
+  },
+  "devDependencies": {
+    "eslint": "9.39.1",
+    "stylelint": "16.25.0"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  }
+}
