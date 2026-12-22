@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Home | Uncle Brick Gaming</title>
 <meta name="description" content="Independent game guides, walkthroughs, playthroughs and articles by Richard “Uncle Brick” Tester.">
-<link rel="stylesheet" href="scripts/css/main.css?v=20261222-02-quality">
+<link rel="stylesheet" href="scripts/css/main.css?v=20261222-03-components">
 <link rel="stylesheet" href="scripts/css/swtor-factions.css?v=20261222-02-quality">
 <meta name="theme-color" content="#000000">
 <link rel="canonical" href="https://unclebrickgaming.com/">
@@ -13,17 +13,13 @@
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<header class="masthead">
-  <div class="masthead-inner">
-    <a class="social-icon social-youtube" href="https://www.youtube.com/@unclebrick6169" target="_blank" rel="noopener noreferrer" aria-label="Uncle Brick Gaming on YouTube" title="YouTube"><img src="assets/images/social/youtube.svg" alt="" width="32" height="32"></a>
-    <a class="masthead-home" href="index.html" aria-label="Uncle Brick Gaming home"><img src="assets/images/pc/ubg-header.png" alt="Uncle Brick Gaming – I play what I want"></a>
-    <a class="social-icon social-twitch" href="https://www.twitch.tv/unclebrick65" target="_blank" rel="noopener noreferrer" aria-label="Uncle Brick Gaming on Twitch" title="Twitch"><img src="assets/images/social/twitch.svg" alt="" width="32" height="32"></a>
-  </div>
+<header class="masthead" data-component-src="header.html">
+  <a class="component-fallback" href="index.html">Uncle Brick Gaming</a>
 </header>
 <div class="site-shell">
 <aside class="sidebar" data-expanded="false">
   <button class="mobile-nav" type="button" aria-expanded="false" aria-controls="site-nav">Browse site <span aria-hidden="true">☰</span></button>
-  <nav id="site-nav" aria-label="Main navigation" data-sidebar-src="sidebar.html">
+  <nav id="site-nav" aria-label="Main navigation" data-component-src="sidebar.html">
     <a class="navitem" href="sidebar.html">Browse all pages</a>
   </nav>
 </aside>
@@ -32,11 +28,10 @@
 <div class="feature-info"><p class="kicker">SWTOR 8.0 · Venture achievements</p><h2>SWTOR 8.0 Battle-Tested Guides</h2><p>Six planetary walkthroughs covering 29 named enemies across the Galactic Republic and Sith Empire, with original in-game maps, spawn coordinates and observed respawn times.</p>
 <div class="actions"><a class="button" href="games/swtor/index.html#battle-tested">Browse the guides →</a><a class="button secondary" href="games/swtor/index.html#venture-videos">Watch videos here →</a></div></div></article><div class="section-heading"><h2>Browse by game</h2></div><div class="game-grid"><a class="game-card" href="games/swtor/index.html"><h3>Star Wars: The Old Republic</h3><p>Venture achievements, maps and other SWTOR guides.</p><span class="go">Explore →</span></a><a class="game-card" href="games/final-fantasy-x/index.html"><h3>Final Fantasy X International</h3><p>Complete playthrough of the International version.</p><span class="go">Explore →</span></a><a class="game-card" href="games/final-fantasy-resonance/index.html"><h3>Final Fantasy Resonance</h3><p>Playthrough, starting with Episode 01.</p><span class="go">Explore →</span></a><a class="game-card" href="games/minecraft/index.html"><h3>Minecraft</h3><p>BrickCraft: Forever World, Create: Above &amp; Beyond and fan music videos.</p><span class="go">Explore →</span></a><a class="game-card" href="games/horizon-zero-dawn/index.html"><h3>Horizon Zero Dawn</h3><p>Playthrough and video collection.</p><span class="go">Explore →</span></a><a class="game-card" href="games/godforge/index.html"><h3>Godforge</h3><p>Three gaming-inspired fan music videos.</p><span class="go">Explore →</span></a></div></main>
 </div>
-<footer class="footer">
-<p>© 2026 Uncle Brick Gaming™ · Richard “Uncle Brick” Tester</p>
-<p><small>Independent fan site. Game names, trademarks, and in-game screenshots belong to their respective owners. Not affiliated with the game publishers.</small></p>
+<footer class="footer" data-component-src="footer.html">
+  <a class="component-fallback" href="footer.html">Site information</a>
 </footer>
 <script src="scripts/js/links.js?v=20261222-02-quality"></script>
-<script src="scripts/js/main.js?v=20261222-02-quality"></script>
+<script src="scripts/js/main.js?v=20261222-03-components"></script>
 </body>
 </html>

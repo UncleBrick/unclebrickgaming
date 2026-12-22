@@ -70,6 +70,7 @@ h3{font-size:1.16rem}
 .skip-link{position:absolute;left:1rem;top:-100px;background:var(--green);color:var(--black);padding:.65rem 1rem;z-index:1001}
 .skip-link:focus{top:1rem}
 .masthead{background:var(--black);overflow:hidden;border-bottom:1px solid var(--masthead-border);position:sticky;top:0;z-index:1000}
+.masthead > .component-fallback{display:grid;place-items:center;min-height:var(--masthead-height)}
 .masthead-inner{max-width:1280px;margin:auto;position:relative;height:var(--masthead-height);display:flex;align-items:center;justify-content:center;overflow:hidden}
 .masthead-home{display:block;width:min(100%,1110px);position:relative;top:calc(var(--masthead-trim) / 2)}
 .masthead-home img{width:100%;height:auto;mask-image:linear-gradient(to bottom,transparent 0%,var(--black) 13%,var(--black) 87%,transparent 100%)}

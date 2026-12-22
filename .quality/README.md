@@ -19,14 +19,17 @@ generates a lockfile; retain that lockfile for later reproducible
 - Stylelint: CSS syntax, undeclared/unknown properties, duplicate
   declarations/selectors, valid hex values, and no raw hex color values
   outside custom-property declarations.
-- Node built-in tests: sidebar asset resolution, selection/highlighting,
-  offline fallback, mobile toggle, configured links and map-dialog events.
+- Node built-in tests: a single shared component loader, nested-site asset resolution, selection/highlighting,
+  independent offline fallbacks, mobile toggle, configured links and map-dialog events.
+- HTML architecture regression: scan all content pages for exactly one reference
+  to each canonical header, sidebar and footer; reject copied component markup
+  and verify that the visible website version is defined only in footer.html.
 
 CSS custom properties are the design configuration. Shared colors and
 repeated control dimensions are named; one-off layout values, structural
 ratios, and CSS media-query breakpoints remain explicit CSS design values.
 Custom properties cannot be used as standard CSS media query thresholds.
-Semantic duplication and architecture still require human review.
+The targeted HTML regression catches this specific type of duplication; semantic duplication elsewhere and broader SOLID/DRY architecture still require human review.
 
 The Node regression tests can be run without installing ESLint or Stylelint:
 

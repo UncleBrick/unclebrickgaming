@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About Uncle Brick Gaming | Uncle Brick Gaming</title>
 <meta name="description" content="About Richard “Uncle Brick” Tester and Uncle Brick Gaming.">
-<link rel="stylesheet" href="../scripts/css/main.css?v=20261222-02-quality">
+<link rel="stylesheet" href="../scripts/css/main.css?v=20261222-03-components">
 <link rel="stylesheet" href="../scripts/css/swtor-factions.css?v=20261222-02-quality">
 <meta name="theme-color" content="#000000">
 <link rel="canonical" href="https://unclebrickgaming.com/about/">
@@ -13,27 +13,22 @@
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<header class="masthead">
-  <div class="masthead-inner">
-    <a class="social-icon social-youtube" href="https://www.youtube.com/@unclebrick6169" target="_blank" rel="noopener noreferrer" aria-label="Uncle Brick Gaming on YouTube" title="YouTube"><img src="../assets/images/social/youtube.svg" alt="" width="32" height="32"></a>
-    <a class="masthead-home" href="../index.html" aria-label="Uncle Brick Gaming home"><img src="../assets/images/pc/ubg-header.png" alt="Uncle Brick Gaming – I play what I want"></a>
-    <a class="social-icon social-twitch" href="https://www.twitch.tv/unclebrick65" target="_blank" rel="noopener noreferrer" aria-label="Uncle Brick Gaming on Twitch" title="Twitch"><img src="../assets/images/social/twitch.svg" alt="" width="32" height="32"></a>
-  </div>
+<header class="masthead" data-component-src="../header.html">
+  <a class="component-fallback" href="../index.html">Uncle Brick Gaming</a>
 </header>
 <div class="site-shell">
 <aside class="sidebar" data-expanded="false">
   <button class="mobile-nav" type="button" aria-expanded="false" aria-controls="site-nav">Browse site <span aria-hidden="true">☰</span></button>
-  <nav id="site-nav" aria-label="Main navigation" data-sidebar-src="../sidebar.html">
+  <nav id="site-nav" aria-label="Main navigation" data-component-src="../sidebar.html">
     <a class="navitem" href="../sidebar.html">Browse all pages</a>
   </nav>
 </aside>
 <main id="main"><div class="breadcrumb"><a href="../index.html">Home</a> <span aria-hidden="true">/</span> About Uncle Brick Gaming</div><div class="intro"><h1>About Uncle Brick Gaming</h1><p>An independent gaming website by Richard “Uncle Brick” Tester.</p></div><div class="empty"><h2>I play what I want.</h2><p>Uncle Brick Gaming is a home for gaming guides, walkthroughs, playthroughs, fan videos, news and gaming opinions. Browse the game you’re interested in and use the guides at your own pace.</p><p>Game videos are hosted on YouTube. This website is independent and does not run advertisements.</p><div class="actions"><a class="button" data-link="channel" data-direct-label="Visit YouTube channel" href="https://www.youtube.com/@unclebrick6169" target="_blank" rel="noopener noreferrer">Visit YouTube channel ↗</a></div></div></main>
 </div>
-<footer class="footer">
-<p>© 2026 Uncle Brick Gaming™ · Richard “Uncle Brick” Tester</p>
-<p><small>Independent fan site. Game names, trademarks, and in-game screenshots belong to their respective owners. Not affiliated with the game publishers.</small></p>
+<footer class="footer" data-component-src="../footer.html">
+  <a class="component-fallback" href="../footer.html">Site information</a>
 </footer>
 <script src="../scripts/js/links.js?v=20261222-02-quality"></script>
-<script src="../scripts/js/main.js?v=20261222-02-quality"></script>
+<script src="../scripts/js/main.js?v=20261222-03-components"></script>
 </body>
 </html>

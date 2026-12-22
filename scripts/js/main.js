@@ -5,7 +5,8 @@
     configuredLink: "[data-link]",
     sidebarContainer: ".sidebar",
     mobileMenu: ".mobile-nav",
-    sidebarSource: "#site-nav[data-sidebar-src]",
+    masthead: ".masthead",
+    footer: ".footer",
     navigation: "#site-nav",
     relativeAsset: "[href], [src]",
     navigationLink: "a[href]",
@@ -33,8 +34,8 @@
   });
   const MESSAGES = Object.freeze({
     watchVideo: "Watch on YouTube",
-    sidebarUnavailable: "Sidebar unavailable",
-    navigationMissing: "Sidebar navigation missing"
+    componentUnavailable: "Shared component unavailable",
+    componentMissing: "Shared component markup missing"
   });
   const PATHS = Object.freeze({
     secureUrl: /^https:\/\//i,
@@ -70,8 +71,8 @@
     });
   }
 
-  function resolveRelativeAssets(navigation, source) {
-    navigation.querySelectorAll(SELECTORS.relativeAsset).forEach(element => {
+  function resolveRelativeAssets(component, source) {
+    component.querySelectorAll(SELECTORS.relativeAsset).forEach(element => {
       for (const attribute of [ATTRIBUTES.href, ATTRIBUTES.src]) {
         if (element.hasAttribute(attribute)) {
           element.setAttribute(attribute, new URL(element.getAttribute(attribute), source).href);
@@ -97,28 +98,29 @@
     });
   }
 
-  async function loadSharedSidebar() {
-    const sidebar = document.querySelector(SELECTORS.sidebarSource);
-    if (!sidebar) {
+  async function loadSharedComponent(selector, prepare = null) {
+    const component = document.querySelector(selector);
+    const relativeSource = component?.dataset.componentSrc;
+    if (!relativeSource) {
       return;
     }
     try {
-      const source = new URL(sidebar.dataset.sidebarSrc, document.baseURI);
+      const source = new URL(relativeSource, document.baseURI);
       const response = await fetch(source.href, { cache: DOM.noCache });
       if (!response.ok) {
-        throw new Error(MESSAGES.sidebarUnavailable);
+        throw new Error(MESSAGES.componentUnavailable);
       }
       const html = await response.text();
       const shared = new DOMParser().parseFromString(html, DOM.htmlType)
-        .querySelector(SELECTORS.navigation);
+        .querySelector(selector);
       if (!shared) {
-        throw new Error(MESSAGES.navigationMissing);
+        throw new Error(MESSAGES.componentMissing);
       }
       resolveRelativeAssets(shared, source);
-      markCurrentPage(shared);
-      sidebar.replaceChildren(...shared.childNodes);
+      prepare?.(shared);
+      component.replaceChildren(...shared.childNodes);
     } catch {
-      // Keep the existing Browse all pages link for offline/file:// use or a failed request.
+      // Preserve the component's usable fallback link when a request fails.
     }
   }
 
@@ -150,6 +152,8 @@
 
   applyConfiguredLinks(window.UBG_LINKS || Object.create(null));
   setupMobileMenu();
-  void loadSharedSidebar();
+  void loadSharedComponent(SELECTORS.masthead);
+  void loadSharedComponent(SELECTORS.navigation, markCurrentPage);
+  void loadSharedComponent(SELECTORS.footer);
   setupMapDialog();
 })();

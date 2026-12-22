@@ -9,7 +9,7 @@ Official gaming website of Richard “Uncle Brick” Tester.
 ## Deploy this complete website package
 
 1. Keep the existing repository and your personal backup safe.
-2. Extract the entire ZIP. Open the included `index.html` to preview the site locally.
+2. Extract the entire ZIP. Use Website Manager (updated to allow all three shared components) or another local HTTP server to preview the site. Opening index.html directly with file:// cannot reliably load shared HTML.
 3. Copy the contents of the extracted website folder to the GitHub Pages repository root, where `index.html` and `CNAME` already live. Do not add another nested website folder.
 4. Keep the existing Pages source and branch settings. Commit, allow Pages to deploy, then hard-refresh.
 
@@ -21,6 +21,9 @@ Community is a set of static placeholders: Gaming Journal, Upcoming Projects, Ga
 
 ## Structure
 
+- `header.html` – shared banner and social links
+- `sidebar.html` – shared navigation
+- `footer.html` – shared copyright, disclaimer and visible website version
 - `index.html` – home and game index
 - `games/swtor/` – SWTOR guide directory
 - `games/swtor/*-battle-tested/` – written planetary achievement walkthroughs
@@ -32,11 +35,15 @@ Community is a set of static placeholders: Gaming Journal, Upcoming Projects, Ga
 - `scripts/css/main.css` – shared responsive website styling
 - `scripts/css/video-players.css` – responsive 16:9 YouTube playlist players
 - `scripts/js/links.js` – centrally maintained direct YouTube links
-- `scripts/js/main.js` – responsive navigation and map enlargement
+- `scripts/js/main.js` – shared component loading, responsive navigation and map enlargement
+
+## Quality checks
+
+Run `node --test .quality/tests/site.test.mjs` to check shared markup and site behavior. See .quality/README.md for the full lint and test commands.
 
 ## Adding content
 
-Each game has its own static page; add new game directories or guide pages and link them from the relevant game overview and sidebar. The sidebar is written in each page so that direct URLs work on GitHub Pages. For a new article, add a page and link to it from the news or exposés index.
+Each game has its own static page; add new game directories or guide pages and link them from the relevant game overview and sidebar. Every content page references the three shared components using relative data-component-src attributes. When adding a page, copy the lightweight component placeholders and adjust the relative URLs. Edit the shared files, not individual page shells, to change site-wide markup. The public website version lives in footer.html; update it for each website release. On a failed component request (including file:// restrictions), the original fallback link remains. For a new article, add a page and link to it from the news or exposés index.
 
 To add a direct playlist or video URL, edit the corresponding entry in `scripts/js/links.js`. Existing supplied links are also included directly in the HTML. Where the exact video or playlist URL was not provided, a clearly labeled YouTube search link is displayed instead. Add the older Minecraft playlist URLs and individual Korriban video links when available.
 
