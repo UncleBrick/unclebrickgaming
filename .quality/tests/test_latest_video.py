@@ -51,6 +51,26 @@ class FeedTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 latest_video.latest_from_feed(xml, CHANNEL)
 
+    def test_playlist_selects_latest_member(self):
+        playlist = "PLdjChOLreDxg"
+        xml = make_feed(
+            ("aaaaaaaaaaa", CHANNEL, "Earlier guide", "2026-12-25T10:00:00Z"),
+            ("bbbbbbbbbbb", CHANNEL, "Latest guide", "2026-12-26T10:00:00Z")
+        ).replace(f"<yt:channelId>{CHANNEL}</yt:channelId>".encode(),
+                  f"<yt:playlistId>{playlist}</yt:playlistId>".encode(), 1)
+        result = latest_video.latest_from_playlist(xml, playlist)
+        self.assertEqual(result["videoId"], "bbbbbbbbbbb")
+        self.assertEqual(result["playlistId"], playlist)
+        with self.assertRaises(ValueError):
+            latest_video.latest_from_playlist(xml, "PLanother")
+
+    def test_playlist_canonical_id(self):
+        playlist = "PLdjChOLreDxg"
+        xml = make_feed(("aaaaaaaaaaa", CHANNEL, "Guide", "2026-12-25T10:00:00Z"))
+        xml = xml.replace(f"<yt:channelId>{CHANNEL}</yt:channelId>".encode(),
+                          f"<id>yt:playlist:{playlist}</id>".encode(), 1)
+        self.assertEqual(latest_video.latest_from_playlist(xml, playlist)["playlistId"], playlist)
+
 
 if __name__ == "__main__":
     unittest.main()

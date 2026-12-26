@@ -1,4 +1,12 @@
 {
   "title": "SWTOR 8.0 | Ord Mantell Battle-Tested",
-  "url": "games/swtor/ord-mantell-battle-tested/index.html"
+  "url": "games/swtor/ord-mantell-battle-tested/index.html",
+  "videoId": "QgdYCuCbTPE",
+  "collection": {
+    "label": "SWTOR 8.0 · Venture achievements",
+    "title": "SWTOR 8.0 Battle-Tested Guides",
+    "description": "Six planetary walkthroughs covering 29 named enemies across the Galactic Republic and Sith Empire, with original in-game maps, spawn coordinates and observed respawn times.",
+    "overviewUrl": "games/swtor/index.html#battle-tested",
+    "videosUrl": "games/swtor/index.html#venture-videos"
+  }
 }

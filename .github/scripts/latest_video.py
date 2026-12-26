@@ -12,7 +12,10 @@ from urllib.parse import parse_qs, urlparse
 from urllib.request import Request, urlopen
 
 CHANNEL_HANDLE = "https://www.youtube.com/@unclebrick6169"
-FEED_URL = "https://www.youtube.com/feeds/videos.xml?channel_id="
+FEED_URL = "https://www.youtube.com/feeds/videos.xml?"
+CHANNEL_QUERY = "channel_id="
+PLAYLIST_QUERY = "playlist_id="
+PLAYLIST_ID = re.compile(r"[A-Za-z0-9_-]+")
 CHANNEL_ID = re.compile(r"UC[A-Za-z0-9_-]{22}")
 VIDEO_ID = re.compile(r"[A-Za-z0-9_-]{11}")
 NS = {"atom": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015"}
@@ -65,17 +68,14 @@ def resolve_channel_id(html: str) -> str:
     return parser.ids.pop()
 
 
-def latest_from_feed(xml: bytes, expected_channel: str) -> dict[str, str]:
-    feed = ET.fromstring(xml)
-    if feed.findtext("yt:channelId", namespaces=NS) != expected_channel:
-        raise ValueError("YouTube returned a feed for a different channel.")
+def newest_entry(feed: ET.Element, *, channel_id: str = "", playlist_id: str = "") -> dict[str, str]:
     candidates = []
     for item in feed.findall("atom:entry", NS):
         video_id = item.findtext("yt:videoId", default="", namespaces=NS)
-        channel_id = item.findtext("yt:channelId", default="", namespaces=NS)
+        owner = item.findtext("yt:channelId", default="", namespaces=NS)
         title = item.findtext("atom:title", default="", namespaces=NS).strip()
         published = item.findtext("atom:published", default="", namespaces=NS)
-        if channel_id != expected_channel or not VIDEO_ID.fullmatch(video_id) or not title:
+        if (channel_id and owner != channel_id) or not VIDEO_ID.fullmatch(video_id) or not title:
             continue
         try:
             timestamp = datetime.fromisoformat(published.replace("Z", "+00:00"))
@@ -83,28 +83,55 @@ def latest_from_feed(xml: bytes, expected_channel: str) -> dict[str, str]:
             continue
         if timestamp.tzinfo is None:
             continue
-        candidates.append((timestamp, {
-            "channelId": channel_id,
+        data = {
+            "channelId": owner,
             "videoId": video_id,
             "title": title,
             "published": timestamp.astimezone(timezone.utc).isoformat(),
-        }))
+        }
+        if playlist_id:
+            data["playlistId"] = playlist_id
+        candidates.append((timestamp, data))
     if not candidates:
         raise ValueError("No usable public uploads found in the feed.")
     return max(candidates, key=lambda entry: entry[0])[1]
 
 
+def latest_from_feed(xml: bytes, expected_channel: str) -> dict[str, str]:
+    feed = ET.fromstring(xml)
+    if feed.findtext("yt:channelId", namespaces=NS) != expected_channel:
+        raise ValueError("YouTube returned a feed for a different channel.")
+    return newest_entry(feed, channel_id=expected_channel)
+
+
+def latest_from_playlist(xml: bytes, expected_playlist: str) -> dict[str, str]:
+    feed = ET.fromstring(xml)
+    playlist = feed.findtext("yt:playlistId", namespaces=NS)
+    canonical_id = feed.findtext("atom:id", namespaces=NS)
+    if playlist != expected_playlist and canonical_id != "yt:playlist:" + expected_playlist:
+        raise ValueError("YouTube returned a feed for a different playlist.")
+    return newest_entry(feed, playlist_id=expected_playlist)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", required=True, type=Path)
-    parser.add_argument("--channel-id", default="")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--channel-id", default="")
+    mode.add_argument("--playlist-id", default="")
     args = parser.parse_args()
-    channel_id = args.channel_id.strip()
-    if channel_id and not CHANNEL_ID.fullmatch(channel_id):
-        raise ValueError("YOUTUBE_CHANNEL_ID is not a valid YouTube channel ID.")
-    if not channel_id:
-        channel_id = resolve_channel_id(get_bytes(CHANNEL_HANDLE).decode("utf-8", errors="replace"))
-    result = latest_from_feed(get_bytes(FEED_URL + channel_id), channel_id)
+    if args.playlist_id:
+        playlist_id = args.playlist_id.strip()
+        if not PLAYLIST_ID.fullmatch(playlist_id):
+            raise ValueError("Invalid YouTube playlist ID.")
+        result = latest_from_playlist(get_bytes(FEED_URL + PLAYLIST_QUERY + playlist_id), playlist_id)
+    else:
+        channel_id = args.channel_id.strip()
+        if channel_id and not CHANNEL_ID.fullmatch(channel_id):
+            raise ValueError("YOUTUBE_CHANNEL_ID is not a valid YouTube channel ID.")
+        if not channel_id:
+            channel_id = resolve_channel_id(get_bytes(CHANNEL_HANDLE).decode("utf-8", errors="replace"))
+        result = latest_from_feed(get_bytes(FEED_URL + CHANNEL_QUERY + channel_id), channel_id)
     args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Latest upload: {result['videoId']} ({result['published']})")
 

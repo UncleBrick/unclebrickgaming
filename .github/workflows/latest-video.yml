@@ -26,6 +26,8 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Read newest public upload
+        id: channel
+        continue-on-error: true
         env:
           YOUTUBE_CHANNEL_ID: ${{ vars.YOUTUBE_CHANNEL_ID }}
         shell: bash
@@ -35,7 +37,9 @@ jobs:
           if [[ -z "$YOUTUBE_CHANNEL_ID" ]]; then
             if git ls-remote --exit-code --heads origin refs/heads/youtube-feed >/dev/null; then
               git fetch --no-tags origin refs/heads/youtube-feed
-              YOUTUBE_CHANNEL_ID="$(git show FETCH_HEAD:latest-video.json | python3 -c 'import json,sys; print(json.load(sys.stdin)["channelId"])')"
+              if git cat-file -e FETCH_HEAD:latest-video.json 2>/dev/null; then
+                YOUTUBE_CHANNEL_ID="$(git show FETCH_HEAD:latest-video.json | python3 -c 'import json,sys; print(json.load(sys.stdin)["channelId"])')"
+              fi
             else
               result=$?
               if [[ "$result" != 2 ]]; then exit "$result"; fi
@@ -43,11 +47,22 @@ jobs:
           fi
           python3 .github/scripts/latest_video.py --channel-id "$YOUTUBE_CHANNEL_ID" --output "$RUNNER_TEMP/latest-video.json"
 
-      - name: Publish cache to the dedicated data branch
+      - name: Read newest SWTOR Venture playlist upload
+        id: venture
+        continue-on-error: true
         shell: bash
         run: |
           set -euo pipefail
-          # Never change main or force-push. The website reads this tiny data branch.
+          # Read the existing playlist ID from the overview page rather than duplicating it.
+          playlist_id="$(python3 -c 'from pathlib import Path; import re; print(re.search(r"id=\"venture-playlist\"[^>]*data-playlist-id=\"([^\"]+)\"", Path("games/swtor/index.html").read_text(encoding="utf-8")).group(1))')"
+          python3 .github/scripts/latest_video.py --playlist-id "$playlist_id" --output "$RUNNER_TEMP/latest-venture-playlist.json"
+
+      - name: Publish successful caches to the dedicated data branch
+        if: steps.channel.outcome == 'success' || steps.venture.outcome == 'success'
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Never change main or force-push. Preserve any cache that failed to refresh.
           if git ls-remote --exit-code --heads origin refs/heads/youtube-feed >/dev/null; then
             git fetch --no-tags origin refs/heads/youtube-feed
             git switch --detach FETCH_HEAD
@@ -56,11 +71,29 @@ jobs:
             if [[ "$result" != 2 ]]; then exit "$result"; fi
             git switch --orphan youtube-feed
           fi
-          cp "$RUNNER_TEMP/latest-video.json" latest-video.json
-          git add latest-video.json
+          for cache in latest-video.json latest-venture-playlist.json; do
+            if [[ -f "$RUNNER_TEMP/$cache" ]]; then
+              cp "$RUNNER_TEMP/$cache" "$cache"
+              git add "$cache"
+            fi
+          done
           if git diff --cached --quiet; then
-            echo "Latest video is unchanged."
+            echo "Latest video caches are unchanged."
             exit 0
           fi
-          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh latest YouTube upload'
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh latest YouTube uploads'
           git push origin HEAD:refs/heads/youtube-feed
+
+      - name: Report failed feed refreshes
+        if: always() && (steps.channel.outcome != 'success' || steps.venture.outcome != 'success')
+        shell: bash
+        env:
+          CHANNEL_OUTCOME: ${{ steps.channel.outcome }}
+          VENTURE_OUTCOME: ${{ steps.venture.outcome }}
+        run: |
+          echo "Channel feed: $CHANNEL_OUTCOME; Venture playlist feed: $VENTURE_OUTCOME"
+          if [[ "$CHANNEL_OUTCOME" != success && "$VENTURE_OUTCOME" != success ]]; then
+            echo "::error::Neither feed refreshed; existing caches were preserved."
+            exit 1
+          fi
+          echo "::warning::One feed did not refresh; its last successful cache was preserved."
