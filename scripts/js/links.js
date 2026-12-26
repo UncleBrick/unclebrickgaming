@@ -7,14 +7,7 @@
   const INFERNO_PLAYLIST = "https://www.youtube.com/watch?v=SyGWXRK060Q&list=PLv0Hy8WYqIfjYlCuyxAZGGje8KO-OR82x";
   window.UBG_LINKS = Object.freeze({
   channel: "https://www.youtube.com/@unclebrick6169",
-  swtorVentures: "https://www.youtube.com/watch?v=ybSr51cETmk&list=PLdjChOLreDxg",
-  korribanFull: "",
-  huttaFull: "https://youtu.be/HBb3pn27Wtw",
-  dromundKaasFull: "https://youtu.be/yAC9iECDNk8",
-  tynes: "",
-  inosp: "",
-  rebellion: "",
-  broodMother: "",
+  swtorVentures: "https://www.youtube.com/playlist?list=PLdjChOLreDxg",
   inferno: INFERNO_PLAYLIST,
   swtorUprisings: INFERNO_PLAYLIST,
   horizon: "https://www.youtube.com/watch?v=w_L976k3efw&list=PLv0Hy8WYqIfhJJRxEHJu0PEzJ06zmvHo_",

@@ -25,3 +25,7 @@
 .nav-group .nav-faction .nav-chapter .faction-planet{padding-left:1.25rem}
 .nav-group .nav-faction .nav-chapter-pending>summary{color:var(--muted)}
 .nav-chapter-note{padding:.2rem .45rem .4rem 1.25rem;color:var(--muted);font-size:.76rem}
+/* Keep access screenshots independent from the enemy's spawn map. */
+.guide-access{border-top:1px solid var(--line);padding:1.25rem}
+.guide-access-images{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1.2rem;align-items:start}
+.guide-access-images .map-frame img{display:block;height:auto}

@@ -12,9 +12,6 @@
     overview: "featured-guide-overview",
     videos: "featured-guide-videos"
   });
-  const NO_STORE = "no-store";
-  const RELATIVE_PATH = /^(?![\/\\])(?!(?:[A-Za-z][A-Za-z0-9+.-]*):)[^\\]+$/;
-  const VIDEO_ID = /^[A-Za-z0-9_-]{11}$/;
   const THUMBNAIL_BASE = "https://i.ytimg.com/vi/";
   const LARGE_THUMBNAIL = "/maxresdefault.jpg";
   const SMALL_THUMBNAIL = "/hqdefault.jpg";
@@ -22,22 +19,14 @@
   const section = document.getElementById(IDS.section);
   const link = document.getElementById(IDS.link);
 
-  function validGuideUrl(value) {
-    if (typeof value !== "string" || !RELATIVE_PATH.test(value)) return null;
-    const siteRoot = new URL(".", document.baseURI);
-    const target = new URL(value, siteRoot);
-    if (target.origin !== siteRoot.origin || !target.pathname.startsWith(siteRoot.pathname)) {
-      return null;
-    }
-    return target.href;
-  }
+  const catalog = window.UBG_GUIDES;
 
   function usableText(value) {
     return typeof value === "string" && Boolean(value.trim());
   }
 
   function updateThumbnail(image, videoId, title) {
-    if (!VIDEO_ID.test(videoId)) return;
+    if (!catalog.validVideoId(videoId)) return;
     const fallback = image.src;
     const large = THUMBNAIL_BASE + videoId + LARGE_THUMBNAIL;
     const small = THUMBNAIL_BASE + videoId + SMALL_THUMBNAIL;
@@ -55,8 +44,8 @@
 
   function updateFeatured(guide) {
     const collection = guide.collection;
-    const overviewUrl = validGuideUrl(collection?.overviewUrl);
-    const videosUrl = validGuideUrl(collection?.videosUrl);
+    const overviewUrl = catalog.validGuideUrl(collection?.overviewUrl);
+    const videosUrl = catalog.validGuideUrl(collection?.videosUrl);
     if (!overviewUrl || !usableText(collection.title) ||
         !usableText(collection.description) || !usableText(collection.label)) return;
 
@@ -86,13 +75,11 @@
   }
 
   async function loadLatestGuide() {
-    if (!section?.dataset.guideUrl || !link) return;
+    if (!section || !link || !catalog) return;
     try {
-      const response = await fetch(section.dataset.guideUrl, { cache: NO_STORE });
-      if (!response.ok) return;
-      const guide = await response.json();
+      const guide = catalog.latestGuide(await catalog.load());
       if (!usableText(guide?.title)) return;
-      const href = validGuideUrl(guide.url);
+      const href = catalog.validGuideUrl(guide.url);
       if (!href) return;
       link.textContent = guide.title.trim() + " →";
       link.href = href;

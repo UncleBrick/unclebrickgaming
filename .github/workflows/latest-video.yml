@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/latest-video.yml'
       - '.github/scripts/latest_video.py'
+      - 'data/latest-guide.json'
   schedule:
     - cron: '17,47 * * * *'
   workflow_dispatch:
