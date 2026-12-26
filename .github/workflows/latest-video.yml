@@ -1,0 +1,66 @@
+name: Update latest YouTube video
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/latest-video.yml'
+      - '.github/scripts/latest_video.py'
+  schedule:
+    - cron: '17,47 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: latest-youtube-video
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read newest public upload
+        env:
+          YOUTUBE_CHANNEL_ID: ${{ vars.YOUTUBE_CHANNEL_ID }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Reuse a previously resolved channel ID, when available.
+          if [[ -z "$YOUTUBE_CHANNEL_ID" ]]; then
+            if git ls-remote --exit-code --heads origin refs/heads/youtube-feed >/dev/null; then
+              git fetch --no-tags origin refs/heads/youtube-feed
+              YOUTUBE_CHANNEL_ID="$(git show FETCH_HEAD:latest-video.json | python3 -c 'import json,sys; print(json.load(sys.stdin)["channelId"])')"
+            else
+              result=$?
+              if [[ "$result" != 2 ]]; then exit "$result"; fi
+            fi
+          fi
+          python3 .github/scripts/latest_video.py --channel-id "$YOUTUBE_CHANNEL_ID" --output "$RUNNER_TEMP/latest-video.json"
+
+      - name: Publish cache to the dedicated data branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Never change main or force-push. The website reads this tiny data branch.
+          if git ls-remote --exit-code --heads origin refs/heads/youtube-feed >/dev/null; then
+            git fetch --no-tags origin refs/heads/youtube-feed
+            git switch --detach FETCH_HEAD
+          else
+            result=$?
+            if [[ "$result" != 2 ]]; then exit "$result"; fi
+            git switch --orphan youtube-feed
+          fi
+          cp "$RUNNER_TEMP/latest-video.json" latest-video.json
+          git add latest-video.json
+          if git diff --cached --quiet; then
+            echo "Latest video is unchanged."
+            exit 0
+          fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh latest YouTube upload'
+          git push origin HEAD:refs/heads/youtube-feed

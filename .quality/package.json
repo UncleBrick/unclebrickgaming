@@ -6,7 +6,7 @@
   "scripts": {
     "lint:js": "cd .. && eslint --config .quality/eslint.config.mjs \"scripts/js/*.js\" --max-warnings 0",
     "lint:css": "cd .. && stylelint --config .quality/stylelint.config.mjs \"scripts/css/*.css\" --max-warnings 0",
-    "test": "node --test tests/site.test.mjs",
+    "test": "node --test",
     "verify": "npm run lint:js && npm run lint:css && npm test"
   },
   "devDependencies": {

@@ -7,6 +7,7 @@
 <meta name="description" content="Independent game guides, walkthroughs, playthroughs and articles by Richard “Uncle Brick” Tester.">
 <link rel="stylesheet" href="scripts/css/main.css?v=20261222-03-components">
 <link rel="stylesheet" href="scripts/css/swtor-factions.css?v=20261222-02-quality">
+<link rel="stylesheet" href="scripts/css/video-players.css?v=20261222-02-quality">
 <meta name="theme-color" content="#000000">
 <link rel="canonical" href="https://unclebrickgaming.com/">
 <noscript><style>.sidebar nav{display:block!important}.mobile-nav{display:none!important}.map-button{display:none!important}</style></noscript>
@@ -23,15 +24,30 @@
     <a class="navitem" href="sidebar.html">Browse all pages</a>
   </nav>
 </aside>
-<main id="main"><div class="intro"><h1>Welcome to Uncle Brick Gaming</h1><p>Game guides, walkthroughs, playthroughs, gaming news and livestreams. I play what I want.</p></div><div class="section-heading"><h2>Latest guides</h2></div><article class="feature">
+<main id="main"><div class="intro"><h1>Welcome to Uncle Brick Gaming</h1><p>Game guides, walkthroughs, playthroughs, gaming news and livestreams. I play what I want.</p></div><section id="latest-video" aria-labelledby="latest-video-heading" data-feed-url="https://raw.githubusercontent.com/UncleBrick/unclebrickgaming/youtube-feed/latest-video.json">
+  <div class="section-heading"><h2 id="latest-video-heading">Latest Video</h2></div>
+  <div class="video-collection video-standalone">
+    <h3 id="latest-video-title">Ord Mantell Battle-Tested Venture Guide</h3>
+    <div class="video-player"><iframe id="latest-video-player" src="https://www.youtube-nocookie.com/embed/QgdYCuCbTPE?autoplay=0" title="Ord Mantell Battle-Tested Venture Guide" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen; clipboard-write" allowfullscreen></iframe></div>
+    <div class="video-actions"><a id="latest-video-link" class="button secondary" href="https://www.youtube.com/watch?v=QgdYCuCbTPE" target="_blank" rel="noopener noreferrer">Watch &amp; comment on YouTube <span aria-hidden="true">↗</span></a></div>
+    <p id="latest-video-status" class="observation">Recent guide shown until the automatic upload feed is available.</p>
+  </div>
+</section>
+<section id="latest-guide" aria-labelledby="latest-guide-heading" data-guide-url="data/latest-guide.json">
+  <div class="section-heading"><h2 id="latest-guide-heading">Latest Guide</h2></div>
+  <div class="actions"><a id="latest-guide-link" class="button" href="#browse-by-game">Browse guides by game →</a></div>
+</section>
+<div class="section-heading"><h2>Featured guides</h2></div><article class="feature">
 <a class="feature-img" href="games/swtor/index.html#battle-tested"><img src="assets/images/guides/swtor/korriban/cover.webp" alt="Korriban Battle-Tested SWTOR venture guide artwork"></a>
 <div class="feature-info"><p class="kicker">SWTOR 8.0 · Venture achievements</p><h2>SWTOR 8.0 Battle-Tested Guides</h2><p>Six planetary walkthroughs covering 29 named enemies across the Galactic Republic and Sith Empire, with original in-game maps, spawn coordinates and observed respawn times.</p>
-<div class="actions"><a class="button" href="games/swtor/index.html#battle-tested">Browse the guides →</a><a class="button secondary" href="games/swtor/index.html#venture-videos">Watch videos here →</a></div></div></article><div class="section-heading"><h2>Browse by game</h2></div><div class="game-grid"><a class="game-card" href="games/swtor/index.html"><h3>Star Wars: The Old Republic</h3><p>Venture achievements, maps and other SWTOR guides.</p><span class="go">Explore →</span></a><a class="game-card" href="games/final-fantasy-x/index.html"><h3>Final Fantasy X International</h3><p>Complete playthrough of the International version.</p><span class="go">Explore →</span></a><a class="game-card" href="games/final-fantasy-resonance/index.html"><h3>Final Fantasy Resonance</h3><p>Playthrough, starting with Episode 01.</p><span class="go">Explore →</span></a><a class="game-card" href="games/minecraft/index.html"><h3>Minecraft</h3><p>BrickCraft: Forever World, Create: Above &amp; Beyond and fan music videos.</p><span class="go">Explore →</span></a><a class="game-card" href="games/horizon-zero-dawn/index.html"><h3>Horizon Zero Dawn</h3><p>Playthrough and video collection.</p><span class="go">Explore →</span></a><a class="game-card" href="games/godforge/index.html"><h3>Godforge</h3><p>Three gaming-inspired fan music videos.</p><span class="go">Explore →</span></a></div></main>
+<div class="actions"><a class="button" href="games/swtor/index.html#battle-tested">Browse the guides →</a><a class="button secondary" href="games/swtor/index.html#venture-videos">Watch videos here →</a></div></div></article><div class="section-heading" id="browse-by-game"><h2>Browse by game</h2></div><div class="game-grid"><a class="game-card" href="games/swtor/index.html"><h3>Star Wars: The Old Republic</h3><p>Venture achievements, maps and other SWTOR guides.</p><span class="go">Explore →</span></a><a class="game-card" href="games/final-fantasy-x/index.html"><h3>Final Fantasy X International</h3><p>Complete playthrough of the International version.</p><span class="go">Explore →</span></a><a class="game-card" href="games/final-fantasy-resonance/index.html"><h3>Final Fantasy Resonance</h3><p>Playthrough, starting with Episode 01.</p><span class="go">Explore →</span></a><a class="game-card" href="games/minecraft/index.html"><h3>Minecraft</h3><p>BrickCraft: Forever World, Create: Above &amp; Beyond and fan music videos.</p><span class="go">Explore →</span></a><a class="game-card" href="games/horizon-zero-dawn/index.html"><h3>Horizon Zero Dawn</h3><p>Playthrough and video collection.</p><span class="go">Explore →</span></a><a class="game-card" href="games/godforge/index.html"><h3>Godforge</h3><p>Three gaming-inspired fan music videos.</p><span class="go">Explore →</span></a></div></main>
 </div>
 <footer class="footer" data-component-src="footer.html">
   <a class="component-fallback" href="footer.html">Site information</a>
 </footer>
 <script src="scripts/js/links.js?v=20261222-02-quality"></script>
 <script src="scripts/js/main.js?v=20261222-03-components"></script>
+<script src="scripts/js/latest-video.js?v=0.2.0"></script>
+<script src="scripts/js/latest-guide.js?v=0.2.0"></script>
 </body>
 </html>
